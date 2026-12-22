@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Koko kitchen recipes</title>
+<meta name="claude:search" content="A recipe book for a Japanese pancake and ramen kitchen. Staff search recipes, scale a batch up or down, tick off ingredients, see the original handwritten note, and add or correct recipes. Red and pistachio cards with dish photos. Also a kitchen prep or batch calculator app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1212);--ink:light-dark(#2a1313,#fbeeea);--soft:light-dark(#6d5150,#cfb3ae);--red:#b8192a;--link:light-dark(#b8192a,#ff9a96);--leaf:light-dark(#dcebc2,#37452a);--line:light-dark(#ecd9d6,#4a3130);--field:light-dark(#fff,#2a1b1b);--warn:light-dark(#ffe9a8,#574413)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Sinhala Sangam MN",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:800;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:2px solid var(--line);border-radius:22px;background:var(--field);font-weight:700;cursor:pointer}
+.go{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #e8a200;outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--field)}
+textarea{min-height:110px;resize:vertical}
+header{background:var(--red);color:#fff}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding-block:22px;align-items:center}
+header h1{font-size:clamp(28px,5vw,44px)}header a{color:#fff;text-decoration:none}
+header button{background:#fff;color:#b8192a;border-color:#fff}
+#q{grid-column:1/-1;background:#fff;color:#2a1313;border-color:#fff;border-radius:22px;padding-inline:18px}
+#q::placeholder{color:#7b5f5d}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-block:16px}
+.tabs button{flex:none}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section h2{font-size:26px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.card{display:flex;flex-direction:column;background:var(--leaf);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card div{padding:14px 16px 16px}.card h3{font-size:19px}
+.card p{margin:8px 0 0;font-size:15px}
+.card:hover h3{text-decoration:underline}
+.flag{display:inline-block;background:var(--warn);border-radius:8px;padding:1px 9px;font-size:14px;font-weight:700;margin-top:10px}
+#stat{font-size:15px;color:var(--soft);padding-block:26px 40px;margin:0}
+.rec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);padding-block:18px 30px;align-items:start}
+.rec h2{font-size:clamp(30px,5vw,46px)}.rec h3{font-size:21px;margin:26px 0 8px}
+.rec figure{margin:0 0 14px}.rec img{width:100%;border-radius:18px;display:block}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.scale{background:var(--leaf);border-radius:18px;padding:14px 16px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scale [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.scale .row button{padding-inline:14px}
+.scale input{width:104px}.scale select{width:auto;flex:1 1 150px}
+.scale label{font-weight:700;margin-right:4px}
+.ing{list-style:none;margin:0;padding:0}
+.ing label{display:grid;grid-template-columns:28px minmax(92px,auto) minmax(0,1fr);gap:10px;align-items:center;min-height:52px;border-bottom:2px solid var(--line);cursor:pointer}
+.ing input{width:24px;min-height:24px;height:24px;accent-color:var(--red)}
+.ing b{font-size:23px;font-variant-numeric:tabular-nums}.ing i{font-style:normal;color:var(--soft);font-size:15px}
+.ing :checked~*{text-decoration:line-through;opacity:.5}
+ol{padding-left:26px;margin:0}ol li{padding:5px 0}ol li::marker{font-weight:800;color:var(--link)}
+.chk{background:var(--warn);border-radius:18px;padding:14px 18px;margin-top:20px}.chk h3{margin:0 0 6px}.chk ul{margin:0 0 12px;padding-left:20px}
+form{max-width:760px;padding-block:20px 40px}form h2{font-size:32px;margin-bottom:10px}
+form>label{display:block;font-weight:700;margin-top:16px}form>label>*{font-weight:400;margin-top:4px}
+.ir{display:grid;grid-template-columns:90px 90px minmax(0,1fr) 44px;gap:6px;margin-top:8px}.ir button{padding:0;border-radius:12px}
+.end{margin-top:22px}.msg{font-weight:700;color:var(--link);min-height:1.5em;margin:10px 0 0}
+[hidden]{display:none!important}
+@media(max-width:700px){.rec{grid-template-columns:minmax(0,1fr)}.side{order:2}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card div{padding:11px 12px 13px}.card h3{font-size:17px}.scale .row{gap:6px}.scale .row button{padding-inline:9px}.ir{grid-template-columns:72px 72px minmax(0,1fr) 44px}}
+</style></head><body>
+<header><div class="w"><h1><a href="#home">Koko kitchen recipes</a></h1><button id="add" disabled>Add recipe</button><input id="q" type="search" placeholder="Search a recipe or ingredient" aria-label="Search recipes"></div></header>
+<main class="w" id="app"></main>
+<p class="w" id="stat" role="status">Checking for saved changes…</p>
+<script src="recipes.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const CATS=['Plates','Mixes and desserts','Sauces and creams','Sandwiches and sides','Drinks'];
+const base=new Map(RECIPES.map(r=>[r.id,r]));
+let saved=new Map,db=null,live=false,cat='All',k=1,ticks={},draft=null,busy=false,sure=false,msg='';
+// Firestore-style stores don't take nested arrays, so ingredients are saved as objects.
+const pack=r=>({...r,i:r.i.map(([q,u,n,g])=>({q,u,n,g:g||''}))}),unpack=d=>({...d,i:(d.i||[]).map(x=>[x.q??null,x.u||'',x.n||'',x.g||''])});
+const all=()=>{const m=new Map(base);for(const [id,d] of saved)d.deleted?m.delete(id):m.set(id,{...base.get(id),...unpack(d),id});return [...m.values()]};
+const get=id=>all().find(r=>r.id===id);
+const num=n=>{if(n>=100)return Math.round(n).toLocaleString('en');const w=Math.floor(n+1e-9),f=n-w,h={0.25:'¼',0.5:'½',0.75:'¾'}[Math.round(f*100)/100];return h?(w||'')+h:String(+n.toFixed(n<10?2:1))};
+const amt=([q,u],m=1)=>q==null?'':num(q*m)+(u?' '+u:'');
+const img=n=>'img/'+encodeURIComponent(n)+'.jpg';
+const card=r=>`<a class="card" href="#${esc(r.id)}">${r.photo?`<img src="${img(r.photo)}" alt="" loading="lazy">`:''}<div><h3>${esc(r.name)}</h3>${r.photo?'':`<p>${r.i.slice(0,4).map(x=>`${x[0]==null?'':`<b>${esc(amt(x))}</b> `}${esc(x[2])}`).join('<br>')}${r.i.length>4?`<br>and ${r.i.length-4} more`:''}</p>`}${r.checks?.length?'<span class="flag">To check</span>':''}</div></a>`;
+function home(){
+ const q=$('#q').value.trim().toLowerCase(),rs=all(),n=rs.filter(r=>r.checks?.length).length;
+ const hit=rs.filter(r=>(q||cat==='All'||(cat==='To check'?r.checks?.length:r.cat===cat))&&(!q||[r.name,r.ja,...r.i.map(x=>x[2])].join(' ').toLowerCase().includes(q)));
+ app.innerHTML=(q?'':`<div class="tabs">${['All',...CATS,...(n?['To check']:[])].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${c}${c==='To check'?` (${n})`:''}</button>`).join('')}</div>`)+
+ (CATS.map(c=>{const l=hit.filter(r=>r.cat===c);return l.length?`<section><h2>${c}</h2><div class="grid">${l.map(card).join('')}</div></section>`:''}).join('')||`<section><h2>No recipe found</h2><p>Try another word, or add a new recipe.</p></section>`);
+}
+function detail(r){
+ const t=ticks[r.id]||={},m=r.i.filter(x=>x[0]!=null);let g='';
+ app.innerHTML=`<div class="tabs"><a class="btn" style="text-decoration:none;color:inherit;flex:none" href="#home">Back to all recipes</a><button id="edit" ${live?'':'disabled'}>Edit</button></div>
+ <article class="rec"><div><h2>${esc(r.name)}</h2>${r.ja?`<p lang="ja" style="margin:6px 0 0">${esc(r.ja)}</p>`:''}${r.makes?`<p style="margin:6px 0 0">Makes <b>${esc(r.makes)}</b> at 1×</p>`:''}
+ ${r.checks?.length?`<div class="chk"><h3>Please check</h3><ul>${r.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><button id="ok" ${live?'':'disabled'}>Everything is correct</button></div>`:''}
+ ${m.length?`<div class="scale"><div class="row"><label>Batch</label>${[.5,1,2,3,4].map(x=>`<button data-k="${x}" aria-pressed="${x===k}">${num(x)}×</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><label for="have">I have</label><input id="have" type="number" min="0" step="any" inputmode="decimal" placeholder="amount"><select id="of" aria-label="Ingredient to match">${r.i.map((x,j)=>x[0]==null?'':`<option value="${j}">${esc((x[1]?x[1]+' ':'')+x[2])}</option>`).join('')}</select></div></div>`:''}
+ <h3>Ingredients <span id="kx"></span></h3><ul class="ing">${r.i.map((x,j)=>`${x[3]&&x[3]!==g?`<li><h3 style="font-size:17px;margin-top:16px">${esc(g=x[3])}</h3></li>`:''}<li><label><input type="checkbox" id="t${j}" data-t="${j}" ${t[j]?'checked':''}><b data-a="${j}"></b><span>${esc(x[2])}</span></label></li>`).join('')}</ul>
+ <h3>Steps</h3>${r.steps?.length?`<ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`:'<p style="margin:0">No steps written yet. Press Edit to add them.</p>'}
+ ${r.notes?`<h3>Notes</h3><p style="margin:0;white-space:pre-line">${esc(r.notes)}</p>`:''}
+<p class="msg">${esc(msg)}</p></div>
+ <div class="side">${[r.photo,...(r.more||[])].filter(Boolean).map(p=>`<figure><img src="${img(p)}" alt="${esc(r.name)}"></figure>`).join('')}${r.src?`<figure><img src="${img(r.src)}" alt="Handwritten note for ${esc(r.name)}"><figcaption>The original kitchen note</figcaption></figure>`:''}</div></article>`;
+ amounts(r);
+}
+function amounts(r){for(const e of app.querySelectorAll('[data-a]')){const x=r.i[e.dataset.a];e.innerHTML=x[0]==null?'<i>no amount</i>':esc(amt(x,k))}
+ for(const b of app.querySelectorAll('[data-k]'))b.setAttribute('aria-pressed',+b.dataset.k===k);const s=$('#kx');if(s)s.textContent=k===1?'':'for '+num(k)+'×'}
+function form(){
+ const d=draft;
+ app.innerHTML=`<form id="f"><h2>${d.isNew?'Add recipe':'Edit recipe'}</h2><label>Name<input id="f-name" required maxlength="80" value="${esc(d.name)}"></label>
+ <label>Group<select id="f-cat">${CATS.map(c=>`<option ${c===d.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+ <label>Makes (for example: 7 boxes)<input id="f-makes" maxlength="80" value="${esc(d.makes)}"></label>
+ <label style="margin-bottom:0">Ingredients: amount, unit, name</label><div>${d.i.map((x,j)=>`<div class="ir"><input id="q${j}" data-f="0" data-j="${j}" type="number" min="0" step="any" inputmode="decimal" aria-label="Amount" value="${x[0]??''}"><input id="u${j}" data-f="1" data-j="${j}" aria-label="Unit" placeholder="g" value="${esc(x[1])}"><input id="n${j}" data-f="2" data-j="${j}" aria-label="Ingredient" value="${esc(x[2])}"><button type="button" data-rm="${j}" aria-label="Remove ingredient">×</button></div>`).join('')}</div>
+ <button type="button" id="more" style="margin-top:10px">Add ingredient</button>
+ <label>Steps, one on each line<textarea id="f-steps">${esc(d.steps)}</textarea></label><label>Notes<textarea id="f-notes">${esc(d.notes)}</textarea></label>
+ <div class="row end"><button class="go" ${busy?'disabled':''}>Save recipe</button><button type="button" id="cancel">Cancel</button>${d.isNew?'':`<button type="button" id="del">${sure?'Yes, delete this recipe':'Delete'}</button>`}</div><p class="msg" role="alert">${esc(msg)}</p></form>`;
+}
+function draw(){const id=location.hash.slice(1),r=get(id);$('#add').disabled=!live;draft?form():r?detail(r):home()}
+const read=()=>{if(!draft||!$('#f'))return;for(const f of ['name','cat','makes','steps','notes'])draft[f]=$('#f-'+f).value;for(const e of app.querySelectorAll('[data-j]'))draft.i[e.dataset.j][e.dataset.f]=e.dataset.f==='0'?(e.value===''?null:+e.value):e.value};
+const edit=r=>{draft=r?{id:r.id,isNew:false,name:r.name,cat:r.cat,makes:r.makes||'',i:r.i.map(x=>[...x]),steps:(r.steps||[]).join('\n'),notes:r.notes||''}:{id:'r-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),isNew:true,name:'',cat:cat==='All'||cat==='To check'?CATS[0]:cat,makes:'',i:[[null,'','',''],[null,'','','']],steps:'',notes:''};msg='';sure=false;draw();scrollTo(0,0)};
+async function put(id,d){if(busy)return false;busy=true;try{await db.doc('recipes/'+id).set(d);saved.set(id,d);msg='';return true}catch(e){msg='Not saved. Check your connection, and that you have permission to edit.';return false}finally{busy=false}}
+const strip=r=>{const o=JSON.parse(JSON.stringify(r));delete o.id;return pack(o)};
+app.addEventListener('submit',async e=>{e.preventDefault();read();const d=draft,o=d.isNew?{}:get(d.id)||{};
+ const i=d.i.filter(x=>x[2].trim()).map(x=>[x[0],x[1].trim(),x[2].trim(),x[3]||'']);if(!d.name.trim()||!i.length){msg='Add a name and at least one ingredient.';return draw()}
+ const r={...o,name:d.name.trim(),cat:d.cat,makes:d.makes.trim(),i,steps:d.steps.split('\n').map(s=>s.trim()).filter(Boolean),notes:d.notes.trim()};
+ if(await put(d.id,strip(r))){draft=null;location.hash=d.id}draw();scrollTo(0,0)});
+app.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const r=get(location.hash.slice(1));
+ if(b.dataset.cat){cat=b.dataset.cat;draw()}
+ else if(b.dataset.k){k=+b.dataset.k;$('#have').value='';amounts(r)}
+ else if(b.id==='edit')edit(r)
+ else if(b.id==='ok'){await put(r.id,strip({...r,checks:[]}));draw()}
+ else if(b.id==='more'){read();draft.i.push([null,'','','']);draw();$('#q'+(draft.i.length-1)).focus()}
+ else if(b.dataset.rm){read();draft.i.splice(b.dataset.rm,1);draw()}
+ else if(b.id==='cancel'){draft=null;msg='';draw();scrollTo(0,0)}
+ else if(b.id==='del'){read();if(!sure){sure=true;return draw()}if(await put(draft.id,{deleted:true})){draft=null;location.hash='home'}draw()}});
+app.addEventListener('input',e=>{const r=get(location.hash.slice(1));if(draft)return read();
+ if(e.target.dataset.t)ticks[r.id][e.target.dataset.t]=e.target.checked;
+ if(e.target.id==='have'||e.target.id==='of'){const h=+$('#have').value,x=r.i[$('#of').value];k=h>0&&x[0]>0?h/x[0]:1;amounts(r)}});
+$('#add').onclick=()=>edit(null);
+$('#q').oninput=()=>{if(draft)return;if(location.hash.length>1&&location.hash!=='#home')history.replaceState(null,'','#home');draw()};
+addEventListener('hashchange',()=>{if(draft&&!busy){read();draft=null}k=1;msg='';if(get(location.hash.slice(1)))$('#q').value='';draw();scrollTo(0,0)});
+const say=t=>$('#stat').textContent=t;
+async function connect(){
+ if(!window.claude?.use){ // hosted outside Claude: keep changes in this browser only
+  const KEY='koko-recipes';let m={};try{m=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+  db={doc:p=>({set:async d=>{const n={...m,[p.split('/')[1]]:d};localStorage.setItem(KEY,JSON.stringify(n));m=n}})};
+  saved=new Map(Object.entries(m));live=true;say('Changes are saved on this device only.');if(!draft)draw();else $('#add').disabled=false;return;
+ }
+ db=await window.claude?.use?.('db').catch(()=>null)??null;
+ if(!db)return say('View only. Sign in to Claude and open the shared link to add or edit recipes.');
+ const t=setTimeout(()=>say('Could not reach the saved changes yet. You are seeing the starter recipes.'),10000);
+ db.collection('recipes').onSnapshot(s=>{if(s.metadata?.fromCache&&!live&&!s.docs.length)return;clearTimeout(t);
+  saved=new Map(s.docs.map(d=>[d.id,d.data()]));if(!s.metadata?.fromCache)live=true;
+  say('Changes are saved and shared with everyone who can open this page.');
+  const a=document.activeElement;if(draft)$('#add').disabled=!live;else if(a?.id!=='have'&&a?.id!=='of')draw()},
+ ()=>{clearTimeout(t);live=false;say('Saved changes could not be loaded. You are seeing the last copy, view only.');if(!draft)draw()});
+}
+const start=d=>{if(d?.draft)draft=d.draft;if(d?.k)k=d.k;if(d?.ticks)ticks=d.ticks;draw();connect()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{read();return{draft,k,ticks}});
+addEventListener('claude:export',e=>{if(!draft&&!get(location.hash.slice(1)))e.detail.setRows('#app',all().map(r=>({Recipe:r.name,Group:r.cat,Makes:r.makes||'',Ingredients:r.i.map(x=>(amt(x)+' '+x[2]).trim()).join('; '),Steps:(r.steps||[]).join(' '),'To check':(r.checks||[]).join(' ')})))});
+hot?.ready?hot.ready(start):start({});
+}
+</script></body></html>

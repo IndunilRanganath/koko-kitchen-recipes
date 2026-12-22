@@ -1,0 +1,9 @@
+{
+  "name": "koko-kitchen-recipes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phone-friendly recipe book for the kitchen",
+  "scripts": {
+    "start": "python3 -m http.server 8081 --bind 127.0.0.1"
+  }
+}
